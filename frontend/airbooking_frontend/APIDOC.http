@@ -1,0 +1,137 @@
+# api call for register
+###
+POST http://127.0.0.1:8000/air/register/
+Content-Type: application/json
+
+{
+    "username": "sreya",
+    "email": "sreya@gmail.com",
+    "password": "password@123",
+    "phone": "0987654321"
+}
+
+# api call for token
+###
+POST http://127.0.0.1:8000/air/token/
+Content-Type: application/json
+
+{
+    "username": "sreya",
+    "password": "password@123"
+}
+
+# token refresh 
+### 
+POST http://127.0.0.1:8000/air/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzI0NDU0MiwiaWF0IjoxNzk2ODk4OTQyLCJqdGkiOiJmMzg2NzI2MWUyOTk0OWJkOWIyZWUwYjRjZDlmOTk3YiIsInVzZXJfaWQiOiIxIn0.ZAeDoaaxUvVxFpwHYuB4jBbkGvroNlCA89zu0r9BF0Y"
+}
+
+# FLIGHT =====================================================
+
+# api call for search flight
+###
+GET http://127.0.0.1:8000/air/flights/search/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTAwNzQyLCJpYXQiOjE3OTY4OTg5NDIsImp0aSI6Ijc4NjA1Y2RhYWU2YjQ3MGI5NDE3ZjZjNjhlZDJlMjc4IiwidXNlcl9pZCI6IjEifQ.5aOLLHIns_mBlFtpOGXI_8yQYzv8XBWU-oNouFbtZXI
+
+
+# api call for create flight
+###
+POST http://127.0.0.1:8000/air/flights/search/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTgwODcyLCJpYXQiOjE3OTY5NzkwNzIsImp0aSI6IjhhYTQ4ZDdmMTE3MTQzMTViMTkxYjNjNzI5ZjIzNzdjIiwidXNlcl9pZCI6IjEifQ.drlQo7RhvN2kfqhLKKzUJHM59TrUYbBaHa6sP3LElxI
+
+{
+    "flight_number": "7E-207",
+    "airline": "IndiGo",
+    "origin": "Kochi (COK)",
+    "destination": "Bengaluru (BLR)",
+    "departure_time": "2000-12-20 at 9:00pm",
+    "arrival_time": "2000-12-20 at 3:00am",
+    "price": "3550.00",
+    "total_seats": 170,
+    "available_seats": 47
+}
+
+
+# api call for flight detail 
+###
+GET http://127.0.0.1:8000/air/flights/detail/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTE1OTU0LCJpYXQiOjE3OTY5MTQxNTQsImp0aSI6ImViNDMzZDI4ZTM2ODRjNDNiZWRhNmRlMGQ2NjNjNmEyIiwidXNlcl9pZCI6IjEifQ.ccNBCg7r6-BOTmRYUO0UCPP-q33caFutSH1JDh_WAFg
+
+# api call for flight update 
+###
+PATCH http://127.0.0.1:8000/air/flights/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTE1OTU0LCJpYXQiOjE3OTY5MTQxNTQsImp0aSI6ImViNDMzZDI4ZTM2ODRjNDNiZWRhNmRlMGQ2NjNjNmEyIiwidXNlcl9pZCI6IjEifQ.ccNBCg7r6-BOTmRYUO0UCPP-q33caFutSH1JDh_WAFg
+
+{
+    "arrival_time": "2000-12-20 at 10:00pm"
+}
+
+
+# BOOKING=======================================================================
+
+# api call for list bookings
+###
+GET http://127.0.0.1:8000/air/booking/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTE1OTU0LCJpYXQiOjE3OTY5MTQxNTQsImp0aSI6ImViNDMzZDI4ZTM2ODRjNDNiZWRhNmRlMGQ2NjNjNmEyIiwidXNlcl9pZCI6IjEifQ.ccNBCg7r6-BOTmRYUO0UCPP-q33caFutSH1JDh_WAFg
+
+# api call for create booking
+###
+POST http://127.0.0.1:8000/air/booking/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDYyNTkxLCJpYXQiOjE3OTcwNjA3OTIsImp0aSI6ImY1MzAxMWE3MzFhOTRhMDhiOWRmOWY0ZDgzMjQyYWU3IiwidXNlcl9pZCI6IjEifQ.ct3fPF57D90iUu4K2pk6pYy2KTRsxIdtqvLp3maEZMU
+
+{
+    "flight": 1,
+    "seats": 3,
+    "total_price": "9570.00"
+}
+
+
+# api call for booking detail 
+###
+GET http://127.0.0.1:8000/air/booking/detail/1/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTE3NzgxLCJpYXQiOjE3OTY5MTU5ODEsImp0aSI6IjdiZDAwZTRiZDRjMzQ3ODBiNjY4M2MxMTgwYWRlNDE2IiwidXNlcl9pZCI6IjEifQ.XiL8gP9qSIWMO75yqPW3b_vC2PXyJgffuY1vjRPk8QI
+
+# api call for flight update 
+###
+PATCH http://127.0.0.1:8000/air/booking/1/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTE3NzgxLCJpYXQiOjE3OTY5MTU5ODEsImp0aSI6IjdiZDAwZTRiZDRjMzQ3ODBiNjY4M2MxMTgwYWRlNDE2IiwidXNlcl9pZCI6IjEifQ.XiL8gP9qSIWMO75yqPW3b_vC2PXyJgffuY1vjRPk8QI
+
+{
+    "total_price": "10000.00"
+}
+
+
+# ADMIN=================
+
+# api call for pending  (It means that the admin can retrieve a list of users whose accounts are waiting for approval.)
+###
+GET http://127.0.0.1:8000/air/admin/users/pending/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTYzMTEzLCJpYXQiOjE3OTY5NjEzMTQsImp0aSI6IjU1NWEzN2E5MDI0NTQxNjRhMDVhZDI0OGQyNzIyYTZmIiwidXNlcl9pZCI6IjEifQ.b2uKYERp6V7j731ZsO-xwXNx76Hb2htLU7j7DX3diBI
+
+
+# api call for approve (the admin approves a particular user's registration request.)
+###
+POST http://127.0.0.1:8000/air/admin/users/1/approve/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTY1NjE1LCJpYXQiOjE3OTY5NjM4MTUsImp0aSI6IjdkMTdiNWY5NTQwZDQ3M2RhMDE1MzZiYjVjZjJhYTJlIiwidXNlcl9pZCI6IjEifQ.95CHN32Dz-zm2S7qK7YP3NgrFmrvTAeHg2Ouv962OZQ
+
+
+# api call for (the admin can view and retrieve all flight details available in the AirBooking application.)
+###
+GET http://127.0.0.1:8000/air/admin/flights/
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2OTY0OTkzLCJpYXQiOjE3OTY5NjMxOTMsImp0aSI6IjJmMzZjYTdmNTRlZjRjMzFiMTU1MWE0MDc1NTZmNDU2IiwidXNlcl9pZCI6IjEifQ.KvopF9d51WtdjGHVahSZvQxpz3TkuJoWlIa4djv3pI4
+
+# api call for status (the admin can update the status of a particular flight)
